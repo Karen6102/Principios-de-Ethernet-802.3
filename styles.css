@@ -1,0 +1,597 @@
+/* ========================================
+   RESET Y VARIABLES GLOBALES
+   ======================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --cisco-blue: #049fd9;
+    --cisco-dark: #1a1a2e;
+    --cisco-light: #00bceb;
+    --gray-dark: #2c3e50;
+    --gray-medium: #5a6a7a;
+    --gray-light: #f4f7fa;
+    --white: #ffffff;
+    --success: #6cc04a;
+    --warning: #f5a623;
+    --danger: #e2383f;
+    --shadow: 0 4px 24px rgba(0,0,0,0.07);
+    --shadow-lg: 0 8px 40px rgba(0,0,0,0.10);
+    --transition: all 0.3s ease;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.8;
+    color: var(--gray-dark);
+    background-color: var(--gray-light);
+}
+
+/* ========================================
+   HEADER Y NAVEGACIÓN
+   ======================================== */
+.site-header {
+    background: linear-gradient(135deg, var(--cisco-dark) 0%, #16213e 100%);
+    color: var(--white);
+    padding: 3rem 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.site-header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -10%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(4,159,217,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+}
+
+.header-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    position: relative;
+    z-index: 1;
+}
+
+.header-badge {
+    display: inline-block;
+    background: rgba(4,159,217,0.2);
+    border: 1px solid rgba(4,159,217,0.4);
+    color: var(--cisco-light);
+    padding: 0.4rem 1.2rem;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+}
+
+.site-header h1 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+}
+
+.site-header h1 span {
+    color: var(--cisco-light);
+}
+
+.header-subtitle {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.8);
+    max-width: 700px;
+    line-height: 1.6;
+}
+
+/* Navegación sticky */
+.nav-sticky {
+    background: var(--white);
+    border-bottom: 1px solid #e0e6ed;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.nav-list {
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 1rem 0;
+    list-style: none;
+}
+
+.nav-list::-webkit-scrollbar {
+    display: none;
+}
+
+.nav-link {
+    display: inline-block;
+    text-decoration: none;
+    color: var(--gray-medium);
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 0.5rem 1.2rem;
+    border-radius: 8px;
+    white-space: nowrap;
+    transition: var(--transition);
+}
+
+.nav-link:hover {
+    background: rgba(4,159,217,0.1);
+    color: var(--cisco-blue);
+}
+
+/* ========================================
+   CONTENIDO PRINCIPAL
+   ======================================== */
+.main-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+}
+
+/* Módulos */
+.module-header {
+    background: linear-gradient(135deg, var(--cisco-blue), var(--cisco-light));
+    color: var(--white);
+    padding: 2.5rem;
+    border-radius: 16px;
+    margin: 3rem 0 2.5rem;
+    box-shadow: var(--shadow-lg);
+}
+
+.module-header:first-of-type {
+    margin-top: 0;
+}
+
+.module-tag {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    opacity: 0.9;
+    margin-bottom: 0.5rem;
+}
+
+.module-header h2 {
+    font-size: 1.8rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+}
+
+.module-objectives {
+    font-size: 0.95rem;
+    opacity: 0.95;
+    line-height: 1.6;
+}
+
+/* Secciones */
+.section {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 2.5rem;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow);
+    border: 1px solid #e0e6ed;
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid var(--gray-light);
+}
+
+.section-number {
+    background: var(--cisco-blue);
+    color: var(--white);
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 0.4rem 1rem;
+    border-radius: 8px;
+    white-space: nowrap;
+}
+
+.section h3 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--gray-dark);
+}
+
+.section h4 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--gray-dark);
+    margin: 2rem 0 1rem;
+}
+
+.section p {
+    margin-bottom: 1.2rem;
+    text-align: justify;
+    font-size: 1rem;
+}
+
+.section ul, .section ol {
+    margin: 1rem 0 1.5rem 2rem;
+}
+
+.section li {
+    margin-bottom: 0.8rem;
+    line-height: 1.8;
+}
+
+/* ========================================
+   CAJAS DE INFORMACIÓN
+   ======================================== */
+.info-box {
+    background: linear-gradient(135deg, #e8f4fd, #f0f8ff);
+    border-left: 4px solid var(--cisco-blue);
+    border-radius: 0 12px 12px 0;
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+}
+
+.info-box.warning {
+    background: linear-gradient(135deg, #fff8e6, #fffbea);
+    border-left-color: var(--warning);
+}
+
+.info-box.success {
+    background: linear-gradient(135deg, #e8f8e0, #f0fff0);
+    border-left-color: var(--success);
+}
+
+.info-box strong {
+    color: var(--gray-dark);
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 0.95rem;
+}
+
+.info-box p {
+    margin: 0;
+    font-size: 0.95rem;
+}
+
+/* ========================================
+   ANALOGÍAS Y EJEMPLOS
+   ======================================== */
+.analogy-box {
+    background: linear-gradient(135deg, #fef9e7, #fffbf0);
+    border: 2px solid var(--warning);
+    border-radius: 12px;
+    padding: 1.8rem;
+    margin: 2rem 0;
+    position: relative;
+}
+
+.analogy-box::before {
+    content: '💡';
+    font-size: 2rem;
+    position: absolute;
+    top: -15px;
+    left: 20px;
+    background: var(--white);
+    padding: 0.3rem;
+    border-radius: 50%;
+}
+
+.analogy-box h5 {
+    color: var(--gray-dark);
+    font-size: 1.05rem;
+    margin-bottom: 0.8rem;
+    margin-top: 0.5rem;
+}
+
+.analogy-box p {
+    font-size: 0.95rem;
+    color: var(--gray-medium);
+    margin: 0;
+    line-height: 1.7;
+}
+
+/* ========================================
+   DIAGRAMA DE TRAMA ETHERNET
+   ======================================== */
+.frame-diagram {
+    background: var(--gray-dark);
+    border-radius: 12px;
+    padding: 2rem;
+    margin: 2rem 0;
+    overflow-x: auto;
+}
+
+.frame-title {
+    color: var(--cisco-light);
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.frame-container {
+    display: flex;
+    gap: 2px;
+    min-width: 800px;
+}
+
+.frame-field {
+    text-align: center;
+    padding: 1rem 0.5rem;
+    border-radius: 8px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.3;
+}
+
+.frame-field .bytes {
+    display: block;
+    font-size: 0.7rem;
+    opacity: 0.8;
+    margin-top: 0.3rem;
+    font-weight: 400;
+}
+
+.field-preamble { background: #6366f1; flex: 7; }
+.field-sfd { background: #8b5cf6; flex: 1; }
+.field-da { background: var(--danger); flex: 6; }
+.field-sa { background: var(--warning); flex: 6; }
+.field-length { background: var(--cisco-blue); flex: 2; }
+.field-data { background: var(--success); flex: 15; }
+.field-fcs { background: #e91e8c; flex: 4; }
+
+.frame-sizes {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    min-width: 800px;
+}
+
+.frame-sizes span {
+    color: rgba(255,255,255,0.5);
+    font-size: 0.75rem;
+}
+
+/* ========================================
+   TABLAS
+   ======================================== */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5rem 0;
+    font-size: 0.95rem;
+    overflow-x: auto;
+    display: block;
+}
+
+.data-table thead th {
+    background: var(--cisco-dark);
+    color: var(--white);
+    padding: 1rem;
+    text-align: left;
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.data-table thead th:first-child {
+    border-radius: 8px 0 0 0;
+}
+
+.data-table thead th:last-child {
+    border-radius: 0 8px 0 0;
+}
+
+.data-table tbody td {
+    padding: 1rem;
+    border-bottom: 1px solid #e0e6ed;
+}
+
+.data-table tbody tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+.data-table tbody tr:hover {
+    background: #eef5fb;
+}
+
+/* ========================================
+   COMPARACIÓN DE CARACTERÍSTICAS
+   ======================================== */
+.compare-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+
+.compare-card {
+    background: var(--gray-light);
+    border-radius: 12px;
+    padding: 2rem;
+    border: 2px solid #e0e6ed;
+    transition: var(--transition);
+}
+
+.compare-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
+    border-color: var(--cisco-blue);
+}
+
+.compare-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.compare-card h5 {
+    font-size: 1.1rem;
+    color: var(--gray-dark);
+    margin-bottom: 0.8rem;
+    font-weight: 700;
+}
+
+.compare-card p {
+    font-size: 0.9rem;
+    color: var(--gray-medium);
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* ========================================
+   DIAGRAMAS DE RED
+   ======================================== */
+.network-diagram {
+    background: #f8fafc;
+    border: 2px dashed #d0d8e0;
+    border-radius: 12px;
+    padding: 2rem;
+    margin: 2rem 0;
+    font-family: 'Courier New', monospace;
+    font-size: 0.85rem;
+    line-height: 1.8;
+    overflow-x: auto;
+}
+
+.network-diagram pre {
+    margin: 0;
+    white-space: pre;
+}
+
+/* ========================================
+   CÓDIGO Y COMANDOS
+   ======================================== */
+.code-block {
+    background: #1e293b;
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+    overflow-x: auto;
+}
+
+.code-block code {
+    color: #6cc04a;
+    font-family: 'Courier New', monospace;
+    font-size: 0.9rem;
+}
+
+/* ========================================
+   FOOTER
+   ======================================== */
+.site-footer {
+    background: var(--cisco-dark);
+    color: rgba(255,255,255,0.6);
+    text-align: center;
+    padding: 3rem 2rem;
+    margin-top: 4rem;
+}
+
+.site-footer strong {
+    color: var(--cisco-light);
+}
+
+.site-footer p {
+    margin: 0.5rem 0;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+@media (max-width: 768px) {
+    .site-header {
+        padding: 2rem 0;
+    }
+    
+    .header-content,
+    .nav-container,
+    .main-container {
+        padding: 0 1.5rem;
+    }
+    
+    .module-header,
+    .section {
+        padding: 1.8rem;
+    }
+    
+    .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+    
+    .frame-container,
+    .frame-sizes {
+        min-width: 600px;
+    }
+    
+    .data-table {
+        font-size: 0.85rem;
+    }
+    
+    .data-table thead th,
+    .data-table tbody td {
+        padding: 0.8rem;
+    }
+}
+
+@media (max-width: 480px) {
+    html {
+        font-size: 14px;
+    }
+    
+    .compare-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ========================================
+   UTILIDADES
+   ======================================== */
+.text-center {
+    text-align: center;
+}
+
+.mt-2 {
+    margin-top: 2rem;
+}
+
+.mb-2 {
+    margin-bottom: 2rem;
+}
+
+.highlight {
+    background: linear-gradient(120deg, rgba(4,159,217,0.2) 0%, rgba(0,188,235,0.2) 100%);
+    padding: 0.2rem 0.4rem;
+    border-radius: 4px;
+    font-weight: 600;
+}

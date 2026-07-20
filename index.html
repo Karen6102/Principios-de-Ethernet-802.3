@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Principios de Ethernet 802.3 en redes Cisco: análisis académico y accesible">
+    <title>Principios de Ethernet (802.3) en Redes Cisco | Análisis Técnico</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="site-header">
+        <div class="header-content">
+            <span class="header-badge">CCNA 1-2 · Material Académico</span>
+            <h1>Principios de <span>Ethernet (802.3)</span> en Redes Cisco</h1>
+            <p class="header-subtitle">
+                Un análisis estructurado y accesible sobre los fundamentos de Ethernet, desde la lógica del entramado 
+                hasta la gestión de tráfico y dominios de colisión en la infraestructura de red moderna.
+            </p>
+        </div>
+    </header>
+
+    <!-- NAVEGACIÓN -->
+    <nav class="nav-sticky">
+        <div class="nav-container">
+            <ul class="nav-list">
+                <li><a href="#mod6-entramado" class="nav-link">6.1.5 Entramado</a></li>
+                <li><a href="#mod6-estructura" class="nav-link">6.1.6 Estructura</a></li>
+                <li><a href="#mod6-campos" class="nav-link">6.1.7 Campos</a></li>
+                <li><a href="#mod8-conmutacion" class="nav-link">8.1 Conmutación</a></li>
+                <li><a href="#mod8-colision" class="nav-link">8.2 Dominios</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="main-container">
+
+        <!-- MÓDULO 6 -->
+        <section class="module-header" id="modulo6">
+            <div class="module-tag">Módulo 6</div>
+            <h2>Principios de Ethernet</h2>
+            <p class="module-objectives">
+                Objetivos 6.1.5, 6.1.6 y 6.1.7 — Entramado, estructura de la trama y campos de la trama IEEE 802.3
+            </p>
+        </section>
+
+        <!-- 6.1.5 ENTRAMADO -->
+        <section class="section" id="mod6-entramado">
+            <div class="section-header">
+                <span class="section-number">6.1.5</span>
+                <h3>El Proceso de Entramado (Framing)</h3>
+            </div>
+
+            <p>
+                Al analizar la capa de enlace de datos del modelo OSI, resulta fundamental comprender que la información 
+                no se transmite de manera desestructurada. Existe un mecanismo riguroso denominado <strong>entramado</strong> 
+                (<em>framing</em>), mediante el cual los paquetes de la capa de red se encapsulan en una unidad de datos 
+                coherente que la infraestructura física puede transportar de manera fiable.
+            </p>
+
+            <div class="analogy-box">
+                <h5>Analogía con el sistema postal certificado</h5>
+                <p>
+                    Para ilustrar este concepto, puede establecerse una analogía con el envío de correspondencia oficial: 
+                    no basta con introducir un documento en un buzón. Es necesario encapsularlo en un sobre que incluya 
+                    la dirección del destinatario, la del remitente, un sello de franqueo y un mecanismo de verificación. 
+                    El entramado cumple esta misma función de estructuración y validación en la red.
+                </p>
+            </div>
+
+            <h4>La necesidad del entramado en la transmisión de datos</h4>
+            <p>
+                Cuando los datos viajan a través de un medio físico (cable de cobre, fibra óptica), se convierten en 
+                pulsos eléctricos o señales luminosas. Sin una estructura predefinida, el dispositivo receptor carecería 
+                de los referentes necesarios para identificar el inicio, el fin y el propósito de cada bloque de información. 
+                El entramado resuelve esta ambigüedad al añadir metadatos de control alrededor de la carga útil.
+            </p>
+
+            <p><strong>Las funciones críticas que el entramado garantiza son:</strong></p>
+            <ul>
+                <li><strong>Sincronización:</strong> permite al receptor alinear su reloj interno con el flujo de bits entrante, 
+                asegurando una interpretación precisa de la señal.</li>
+                
+                <li><strong>Direccionamiento:</strong> incorpora las direcciones MAC (identificadores únicos de 48 bits), 
+                funcionando como el identificador único de cada interfaz de red, para garantizar que la trama llegue al nodo correcto.</li>
+                
+                <li><strong>Delimitación:</strong> establece límites claros entre tramas consecutivas, evitando la fusión 
+                o corrupción de mensajes adyacentes.</li>
+                
+                <li><strong>Detección de errores:</strong> integra un campo de verificación que permite al receptor 
+                determinar si la integridad de los datos se mantuvo durante la transmisión.</li>
+                
+                <li><strong>Identificación del protocolo:</strong> señala explícitamente qué protocolo de capa superior 
+                (por ejemplo, IPv4 o IPv6) está encapsulado en la carga útil.</li>
+            </ul>
+
+            <div class="info-box">
+                <strong>💡 Precisión técnica:</strong>
+                <p>Este proceso se ejecuta específicamente en la subcapa <strong>MAC</strong> (Media Access Control) de la 
+                capa de enlace de datos. Representa el equivalente al "departamento de empaquetado y control de calidad" de la arquitectura de red.</p>
+            </div>
+
+            <h4>El alcance local del entramado</h4>
+            <p>
+                Es crucial destacar que el entramado es un proceso de alcance <strong>local</strong>. Las direcciones MAC 
+                y la estructura de la trama solo son relevantes dentro del segmento de red local (dominio de difusión). 
+                Cuando un paquete cruza un router hacia una red diferente, la trama original se desencapsula y se descarta, 
+                generándose una nueva trama para el siguiente salto del recorrido.
+            </p>
+        </section>
+
+        <!-- 6.1.6 ESTRUCTURA DE LA TRAMA -->
+        <section class="section" id="mod6-estructura">
+            <div class="section-header">
+                <span class="section-number">6.1.6</span>
+                <h3>Estructura de la Trama Ethernet</h3>
+            </div>
+
+            <p>
+                Una vez comprendido el propósito del entramado, es necesario desglosar la anatomía interna de una trama Ethernet. 
+                El estándar IEEE 802.3 define una estructura rígida y altamente estandarizada.
+            </p>
+
+            <div class="analogy-box">
+                <h5>Analogía con un convoy logístico</h5>
+                <p>
+                    Una trama Ethernet puede compararse con un convoy de transporte: posee una unidad de cabecera que marca 
+                    el inicio y sincroniza el viaje (preámbulo), vagones que transportan la carga útil (datos), y una unidad 
+                    de cola que contiene los registros de verificación de integridad (FCS). Cada segmento posee una función 
+                    operativa específica e insustituible.
+                </p>
+            </div>
+
+            <h4>Organización secuencial de los campos</h4>
+            <p>
+                La trama se transmite como una secuencia lineal de campos. A continuación, se presenta la estructura completa 
+                tal como se organiza en el medio de transmisión:
+            </p>
+
+            <div class="frame-diagram">
+                <div class="frame-title">Estructura de la trama IEEE 802.3</div>
+                <div class="frame-container">
+                    <div class="frame-field field-preamble">Preámbulo<span class="bytes">7 bytes</span></div>
+                    <div class="frame-field field-sfd">SFD<span class="bytes">1 byte</span></div>
+                    <div class="frame-field field-da">Dir. Destino<span class="bytes">6 bytes</span></div>
+                    <div class="frame-field field-sa">Dir. Origen<span class="bytes">6 bytes</span></div>
+                    <div class="frame-field field-length">Long/Tipo<span class="bytes">2 bytes</span></div>
+                    <div class="frame-field field-data">Datos y Relleno<span class="bytes">46–1500 bytes</span></div>
+                    <div class="frame-field field-fcs">FCS<span class="bytes">4 bytes</span></div>
+                </div>
+                <div class="frame-sizes">
+                    <span>← Primer bit transmitido</span>
+                    <span>Último bit transmitido →</span>
+                </div>
+            </div>
+
+            <h4>Restricciones de tamaño: Mínimo y Máximo</h4>
+            <p>
+                El estándar IEEE 802.3 impone límites estrictos al tamaño de la trama, los cuales responden a razones 
+                técnicas fundamentales:
+            </p>
+            <ul>
+                <li><strong>Tamaño mínimo (64 bytes):</strong> Este límite es crucial en entornos half-duplex. Garantiza 
+                que la trama sea lo suficientemente extensa para que el emisor pueda detectar una colisión antes de finalizar 
+                su transmisión. Si la carga útil es inferior a 46 bytes, el sistema añade "relleno" (<em>padding</em>) para 
+                alcanzar este umbral.</li>
+                
+                <li><strong>Tamaño máximo (1518 bytes):</strong> El campo de datos no puede exceder los 1500 bytes, valor 
+                conocido como <strong>MTU</strong> (Maximum Transmission Unit). Datos de mayor tamaño deben fragmentarse en 
+                múltiples tramas.</li>
+            </ul>
+
+            <div class="info-box warning">
+                <strong>⚠️ Nota técnica relevante:</strong>
+                <p>Los primeros 8 bytes (Preámbulo y SFD) no se contabilizan dentro del rango de 64 a 1518 bytes, ya que 
+                operan a nivel de la capa física para fines de sincronización, no como parte de la trama lógica de capa 2.</p>
+            </div>
+
+            <h4>Anomalías en el tamaño de las tramas</h4>
+            <p>En la operación de red, pueden identificarse tramas que violan estos parámetros:</p>
+            <ul>
+                <li><strong>Tramas <em>runt</em> (menos de 64 bytes):</strong> Generalmente son el resultado de colisiones 
+                no resueltas o fallos de hardware. Los dispositivos de red modernos las descartan de forma automática.</li>
+                <li><strong>Tramas <em>giant</em> (más de 1518 bytes):</strong> Pueden derivar de errores de software o de 
+                la implementación de <em>jumbo frames</em> (tramas de hasta 9000 bytes), las cuales requieren soporte 
+                unánime de todos los dispositivos en la ruta.</li>
+            </ul>
+        </section>
+
+        <!-- 6.1.7 CAMPOS DE LA TRAMA -->
+        <section class="section" id="mod6-campos">
+            <div class="section-header">
+                <span class="section-number">6.1.7</span>
+                <h3>Análisis de los Campos de la Trama IEEE 802.3</h3>
+            </div>
+
+            <p>
+                A continuación, se examina cada campo que compone la trama, detallando su función específica y su relevancia 
+                en el proceso de comunicación.
+            </p>
+
+            <h4>1. Preámbulo (7 bytes)</h4>
+            <p>
+                Consiste en una secuencia de bits alternos (10101010...) que se repite siete veces. Su propósito exclusivo 
+                es permitir que el hardware del receptor sincronice su reloj con la señal del emisor, preparándose para la 
+                interpretación precisa de los datos subsiguientes.
+            </p>
+
+            <h4>2. Delimitador de Inicio de Trama — SFD (1 byte)</h4>
+            <p>
+                El <em>Start Frame Delimiter</em> (valor 10101011) rompe el patrón alterno del preámbulo. Actúa como una 
+                señal inequívoca que indica al receptor que el siguiente byte corresponde al primer campo lógico de la trama 
+                (la dirección de destino).
+            </p>
+
+            <h4>3. Dirección de Destino — DA (6 bytes)</h4>
+            <p>
+                Contiene la dirección MAC del nodo receptor. Puede clasificarse en tres modalidades:
+            </p>
+            <ul>
+                <li><strong>Unicast:</strong> dirigida a una interfaz de red específica y única.</li>
+                <li><strong>Multicast:</strong> dirigida a un grupo definido de dispositivos.</li>
+                <li><strong>Broadcast:</strong> dirigida a todos los nodos del segmento de red (FF:FF:FF:FF:FF:FF).</li>
+            </ul>
+
+            <h4>4. Dirección de Origen — SA (6 bytes)</h4>
+            <p>
+                Registra la dirección MAC del dispositivo emisor. Siempre es una dirección unicast. Este campo es fundamental, 
+                ya que permite a los switches "aprender" y registrar la ubicación de los dispositivos en sus tablas de conmutación.
+            </p>
+
+            <h4>5. Longitud / Tipo (2 bytes)</h4>
+            <p>Este campo posee una dualidad funcional dependiendo de su valor numérico:</p>
+            <ul>
+                <li>Si el valor es <strong>≤ 1500</strong>: indica la longitud exacta en bytes del campo de datos.</li>
+                <li>Si el valor es <strong>≥ 1536</strong>: actúa como identificador de tipo de protocolo (por ejemplo, 
+                0x0800 para IPv4, 0x0806 para ARP, 0x86DD para IPv6).</li>
+            </ul>
+
+            <div class="info-box success">
+                <strong>✅ Contexto práctico:</strong>
+                <p>En las redes contemporáneas, este campo se utiliza casi exclusivamente como identificador de "Tipo" 
+                (formato Ethernet II), dado que la pila TCP/IP requiere identificar explícitamente el protocolo de capa superior.</p>
+            </div>
+
+            <h4>6. Datos y Relleno — Data &amp; Pad (46 a 1500 bytes)</h4>
+            <p>
+                Este segmento transporta la carga útil: el paquete de capa 3 (por ejemplo, un datagrama IP) con sus respectivos 
+                encabezados. Como se mencionó, si el paquete es inferior a 46 bytes, se añade relleno para cumplir con el 
+                tamaño mínimo de trama de 64 bytes.
+            </p>
+
+            <h4>7. Secuencia de Verificación de Trama — FCS (4 bytes)</h4>
+            <p>
+                El <em>Frame Check Sequence</em> actúa como un mecanismo de integridad. El emisor calcula un valor de 32 bits 
+                mediante el algoritmo CRC-32 sobre el contenido de la trama. El receptor replica este cálculo; si los resultados 
+                divergen, la trama se descarta silenciosamente, asumiendo que fue corrompida durante la transmisión.
+            </p>
+
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Campo</th>
+                        <th>Tamaño</th>
+                        <th>Función operativa</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Preámbulo</td><td>7 bytes</td><td>Sincronización de reloj a nivel físico</td></tr>
+                    <tr><td>SFD</td><td>1 byte</td><td>Delimitación del inicio de la trama lógica</td></tr>
+                    <tr><td>Dirección de Destino</td><td>6 bytes</td><td>Identificación del nodo receptor</td></tr>
+                    <tr><td>Dirección de Origen</td><td>6 bytes</td><td>Identificación del nodo emisor</td></tr>
+                    <tr><td>Longitud / Tipo</td><td>2 bytes</td><td>Dimensión de datos o identificación de protocolo</td></tr>
+                    <tr><td>Datos y Relleno</td><td>46–1500 bytes</td><td>Transporte de la carga útil de capa superior</td></tr>
+                    <tr><td>FCS</td><td>4 bytes</td><td>Verificación de integridad mediante CRC-32</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- MÓDULO 8 -->
+        <section class="module-header" id="modulo8">
+            <div class="module-tag">Módulo 8</div>
+            <h2>Conmutación de Ethernet</h2>
+            <p class="module-objectives">
+                Objetivos 8.1 y 8.2 — Conmutación Ethernet y Dominios de Colisión
+            </p>
+        </section>
+
+        <!-- 8.1 CONMUTACIÓN ETHERNET -->
+        <section class="section" id="mod8-conmutacion">
+            <div class="section-header">
+                <span class="section-number">8.1</span>
+                <h3>Fundamentos de la Conmutación Ethernet</h3>
+            </div>
+
+            <p>
+                En este apartado, se analiza el rol de los <strong>conmutadores (switches)</strong>, dispositivos que constituyen 
+                la columna vertebral de las redes LAN modernas debido a su capacidad para gestionar el tráfico de manera 
+                inteligente y eficiente.
+            </p>
+
+            <div class="analogy-box">
+                <h5>Analogía con una central de distribución logística</h5>
+                <p>
+                    Un switch opera de manera análoga a una central de distribución moderna: lee la dirección de destino de 
+                    cada paquete y lo dirige exclusivamente hacia la salida correspondiente, evitando la saturación innecesaria 
+                    de las demás rutas.
+                </p>
+            </div>
+
+            <h4>Mecanismo operativo del switch</h4>
+            <p>
+                Un switch de capa 2 ejecuta tres funciones fundamentales de manera continua y simultánea:
+            </p>
+
+            <ol>
+                <li><strong>Aprendizaje (Learning):</strong> al recibir una trama en un puerto, el switch examina la dirección 
+                MAC de origen y la registra en su tabla de direcciones MAC (tabla CAM), asociándola con dicho puerto. Es un 
+                proceso de mapeo dinámico de la topología de red.</li>
+                
+                <li><strong>Reenvío y Filtrado (Forwarding/Filtering):</strong> al consultar la dirección MAC de destino en 
+                su tabla, el switch reenvía la trama únicamente por el puerto asociado. Si el puerto de destino coincide con 
+                el de origen, la trama se filtra (descarta), optimizando el ancho de banda.</li>
+                
+                <li><strong>Inundación (Flooding):</strong> si la dirección de destino es desconocida, o se trata de una 
+                dirección de broadcast o multicast, el switch replica la trama en todos los puertos activos, excepto en el 
+                puerto de recepción, garantizando la entrega del mensaje.</li>
+            </ol>
+
+            <div class="network-diagram">
+<pre>
+  Host A (MAC_A)                    Host B (MAC_B)
+      │                                  │
+      │ trama: SA=MAC_A, DA=MAC_B       │
+      ▼                                  │
+  ┌───────────────────────────────┐      │
+  │         SWITCH                │      │
+  │                               │      │
+  │  Tabla MAC:                   │      │
+  │  MAC_A  →  Puerto 1          │      │
+  │  MAC_B  →  Puerto 3          │      │
+  │                               │      │
+  │  Decisión: Reenviar por       │      │
+  │  Puerto 3 (destino conocido)  │      │
+  └───────────────────────────────┘      │
+                                         ▼
+                                    Host B recibe
+                                    la trama
+</pre>
+            </div>
+
+            <h4>Metodologías de conmutación</h4>
+            <p>
+                Los switches pueden procesar las tramas mediante diferentes metodologías, cada una con implicaciones 
+                en la latencia y la confiabilidad:
+            </p>
+
+            <div class="compare-grid">
+                <div class="compare-card">
+                    <div class="compare-icon">📦</div>
+                    <h5>Store-and-Forward</h5>
+                    <p>
+                        El switch almacena la trama en su totalidad antes de reenviarla, verificando la integridad del 
+                        campo FCS. Aunque introduce una ligera latencia, garantiza la máxima confiabilidad al descartar 
+                        tramas corruptas. Es el método predeterminado en la infraestructura Cisco moderna.
+                    </p>
+                </div>
+                
+                <div class="compare-card">
+                    <div class="compare-icon">⚡</div>
+                    <h5>Cut-Through</h5>
+                    <p>
+                        El switch inicia el reenvío tan pronto como lee la dirección MAC de destino (primeros 6 bytes). 
+                        Ofrece la menor latencia posible, pero carece de verificación de errores, lo que puede propagar 
+                        tramas corruptas a través de la red.
+                    </p>
+                </div>
+                
+                <div class="compare-card">
+                    <div class="compare-icon">🔍</div>
+                    <h5>Fragment-Free</h5>
+                    <p>
+                        Representa un equilibrio: el switch lee los primeros <strong>64 bytes</strong> antes de reenviar. 
+                        Dado que la mayoría de las colisiones se manifiestan en este segmento inicial, este método descarta 
+                        tramas defectuosas (<em>runt</em>) sin incurrir en la latencia del almacenamiento completo.
+                    </p>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <strong>💡 Nota sobre infraestructura Cisco:</strong>
+                <p>En los switches Catalyst de las series 2960 y superiores, el método <strong>store-and-forward</strong> 
+                es el predeterminado y, en muchos modelos, no es modificable, priorizando así la integridad de los datos.</p>
+            </div>
+
+            <h4>La tabla de direcciones MAC (Tabla CAM)</h4>
+            <p>
+                La tabla CAM (<em>Content Addressable Memory</em>) constituye la memoria operativa del switch. Almacena 
+                la dirección MAC, el puerto asociado y la VLAN correspondiente. La consulta a esta tabla se realiza a 
+                nivel de hardware a velocidades de nanosegundos, permitiendo una conmutación a velocidad de línea 
+                (<em>wire-speed</em>) sin degradación del rendimiento.
+            </p>
+            <p>Para inspeccionar esta tabla en un dispositivo Cisco, se utiliza el siguiente comando:</p>
+            <div class="code-block">
+                <code>Switch# show mac address-table</code>
+            </div>
+        </section>
+
+        <!-- 8.2 DOMINIOS DE COLISIÓN -->
+        <section class="section" id="mod8-colision">
+            <div class="section-header">
+                <span class="section-number">8.2</span>
+                <h3>Dominios de Colisión en Ethernet</h3>
+            </div>
+
+            <p>
+                Resulta imperativo dominar el concepto de dominio de colisión para comprender la evolución y el diseño 
+                de las redes Ethernet contemporáneas.
+            </p>
+
+            <div class="analogy-box">
+                <h5>Analogía con una vía de tráfico compartido</h5>
+                <p>
+                    Un dominio de colisión puede compararse con un tramo de carretera de un solo carril: si dos vehículos 
+                    intentan transitar en sentidos opuestos simultáneamente, se produce un choque. En una red, si dos 
+                    dispositivos transmiten señales al mismo tiempo por el mismo medio compartido, las ondas se superponen 
+                    y los datos se corrompen.
+                </p>
+            </div>
+
+            <h4>El protocolo CSMA/CD</h4>
+            <p>
+                En las topologías heredadas que operaban en modo <em>half-duplex</em>, la coordinación del acceso al medio 
+                se gestionaba mediante el protocolo <strong>CSMA/CD</strong> (<em>Carrier Sense Multiple Access with Collision Detection</em>):
+            </p>
+
+            <ol>
+                <li><strong>Detección de portadora (Carrier Sense):</strong> el dispositivo escucha el medio antes de transmitir. 
+                Si detecta actividad, espera a que el canal se libere.</li>
+                
+                <li><strong>Acceso múltiple (Multiple Access):</strong> todos los nodos poseen la misma prioridad para 
+                transmitir cuando el medio está inactivo.</li>
+                
+                <li><strong>Detección de colisiones (Collision Detection):</strong> si dos nodos transmiten simultáneamente, 
+                detectan la superposición de señales, emiten una señal de congestión (<em>jam signal</em>), detienen la 
+                transmisión y esperan un intervalo de tiempo aleatorio (<em>backoff</em>) antes de reintentar.</li>
+            </ol>
+
+            <div class="info-box warning">
+                <strong>⚠️ Evolución tecnológica:</strong>
+                <p>En las redes modernas que operan en modo <strong>full-duplex</strong> (conexión directa entre un host y un switch), 
+                los canales de transmisión y recepción son físicamente independientes. Por lo tanto, <strong>las colisiones 
+                son imposibles</strong> y el protocolo CSMA/CD queda desactivado.</p>
+            </div>
+
+            <h4>Contraste operativo: Hubs vs. Switches</h4>
+            <p>
+                La distinción fundamental entre estos dispositivos radica en su gestión de los dominios de colisión:
+            </p>
+
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Característica</th>
+                        <th>Hub (Concentrador)</th>
+                        <th>Switch (Conmutador)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Capa OSI de operación</td>
+                        <td>Capa 1 (Física)</td>
+                        <td>Capa 2 (Enlace de datos)</td>
+                    </tr>
+                    <tr>
+                        <td>Comportamiento de tráfico</td>
+                        <td>Replica la señal por todos los puertos</td>
+                        <td>Reenvía tramas selectivamente según la MAC de destino</td>
+                    </tr>
+                    <tr>
+                        <td>Dominios de colisión</td>
+                        <td><strong>Uno único</strong> que abarca todos los puertos</td>
+                        <td><strong>Uno independiente</strong> por cada puerto</td>
+                    </tr>
+                    <tr>
+                        <td>Modo de operación</td>
+                        <td>Half-duplex (transmisión o recepción, no ambos)</td>
+                        <td>Full-duplex (transmisión y recepción simultáneas)</td>
+                    </tr>
+                    <tr>
+                        <td>Eficiencia del ancho de banda</td>
+                        <td>Compartido y contention-based</td>
+                        <td>Dedicado y garantizado por puerto</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="analogy-box">
+                <h5>La diferencia en la práctica</h5>
+                <p>
+                    Un <strong>hub</strong> opera como un megáfono en una sala: todo lo que se dice es escuchado por todos, 
+                    y si dos personas hablan a la vez, el mensaje se vuelve ininteligible (colisión).<br><br>
+                    Un <strong>switch</strong> facilita conversaciones privadas y simultáneas: cada par de dispositivos 
+                    se comunica en su propio canal aislado, sin interferir con el resto de la red.
+                </p>
+            </div>
+
+            <h4>Impacto de la segmentación de dominios de colisión</h4>
+            <p>
+                Al implementar un switch, cada puerto se convierte en un dominio de colisión independiente. Esto genera 
+                beneficios tangibles:
+            </p>
+            <ul>
+                <li><strong>Eliminación de colisiones:</strong> en entornos full-duplex, las colisiones se erradican por completo.</li>
+                <li><strong>Optimización del ancho de banda:</strong> cada dispositivo dispone del ancho de banda total del enlace (por ejemplo, 1 Gbps) de forma dedicada.</li>
+                <li><strong>Reducción de la latencia:</strong> la ausencia de colisiones elimina los retrasos asociados a los reintentos de transmisión.</li>
+                <li><strong>Mejora en la seguridad:</strong> el tráfico unicast se dirige exclusivamente al destinatario, mitigando riesgos de escucha pasiva (<em>sniffing</em>).</li>
+            </ul>
+
+            <div class="info-box success">
+                <strong>✅ Regla mnemotécnica para certificaciones:</strong>
+                <p>
+                    • Cada <strong>puerto de switch</strong> = 1 dominio de colisión.<br>
+                    • Cada <strong>puerto de router</strong> = 1 dominio de colisión + 1 dominio de broadcast.<br>
+                    • Un <strong>hub</strong> = 1 dominio de colisión para todos sus puertos.<br>
+                    • Las <strong>VLANs</strong> segmentan los dominios de broadcast dentro de un switch.
+                </p>
+            </div>
+
+            <h4>Distinción: Dominio de colisión vs. Dominio de broadcast</h4>
+            <p>
+                Es esencial no confluir estos dos conceptos, ya que los dispositivos de red los gestionan de manera distinta:
+            </p>
+            <ul>
+                <li><strong>Dominio de colisión:</strong> define dónde pueden ocurrir interferencias de señal. Los switches 
+                los segmentan eficazmente (un dominio por puerto).</li>
+                <li><strong>Dominio de broadcast:</strong> define qué dispositivos reciben las tramas de difusión. Los switches 
+                <strong>NO</strong> segmentan dominios de broadcast; una trama de broadcast se inunda por todos los puertos 
+                de la misma VLAN. Únicamente los <strong>routers</strong> y las <strong>VLANs</strong> actúan como fronteras 
+                para los dominios de broadcast.</li>
+            </ul>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <p><strong>CCNA 1-2</strong> · Principios de Ethernet (IEEE 802.3)</p>
+        <p>Módulos 6 y 8 · Conmutación y Dominios de Colisión</p>
+        <p style="margin-top: 1rem; font-size: 0.85rem;">Contenido académico basado en Cisco Networking Academy · 2026</p>
+    </footer>
+
+</body>
+</html>
